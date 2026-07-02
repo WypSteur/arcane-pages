@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "arcane_pages:arcane_paper",
+    "minecraft:echo_shard"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arcane_pages:echo_essence_page"
+  }
+}

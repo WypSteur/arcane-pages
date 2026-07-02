@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "arcane_pages:arcane_paper",
+    "minecraft:arrow"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arcane_pages:bolt_form_page"
+  }
+}

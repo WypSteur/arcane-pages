@@ -16,21 +16,17 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"io.github.wypsteur.arcane_pages.ArcanePagesSpellbooks"
+			"io.github.wypsteur.arcane_pages.ArcanePagesMod"
 		],
 		"client": [
-			"io.github.wypsteur.arcane_pages.client.ArcanePagesSpellbooksClient"
+			"io.github.wypsteur.arcane_pages.client.ArcanePagesClient"
 		],
 		"fabric-datagen": [
-			"io.github.wypsteur.arcane_pages.client.ArcanePagesSpellbooksDataGenerator"
+			"io.github.wypsteur.arcane_pages.client.ArcanePagesDataGenerator"
 		]
 	},
 	"mixins": [
-		"arcane_pages.mixins.json",
-		{
-			"config": "arcane_pages.client.mixins.json",
-			"environment": "client"
-		}
+		"arcane_pages.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.19.3",

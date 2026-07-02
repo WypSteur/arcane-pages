@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "arcane_pages:arcane_paper",
+    "minecraft:leather"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arcane_pages:self_form_page"
+  }
+}

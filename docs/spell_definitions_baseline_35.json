@@ -1,0 +1,1430 @@
+{
+  "schema_version": "1.0-internal",
+  "mod": "Arcane Pages: Spellbooks",
+  "spells": [
+    {
+      "id": "fire_self",
+      "spell_name": "Cinder Skin",
+      "essence": "fire",
+      "form": "self",
+      "modifier": null,
+      "target": {
+        "type": "self",
+        "range_blocks": 0,
+        "radius_blocks": 0
+      },
+      "cooldown": {
+        "group": "fire_combat",
+        "ticks": 80
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 10
+      },
+      "actions": [
+        {
+          "type": "set_fire_retaliation",
+          "duration_ticks": 80
+        },
+        {
+          "type": "magma_walk",
+          "duration_ticks": 80
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "fire_touch",
+      "spell_name": "Kindle Mark",
+      "essence": "fire",
+      "form": "touch",
+      "modifier": null,
+      "target": {
+        "type": "touch",
+        "range_blocks": 5,
+        "radius_blocks": 0.0,
+        "requires_line_of_sight": true
+      },
+      "cooldown": {
+        "group": "fire_combat",
+        "ticks": 60
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 8
+      },
+      "actions": [
+        {
+          "type": "set_fire_ticks",
+          "seconds": 3,
+          "target": "resolved_entity"
+        },
+        {
+          "type": "block_interaction",
+          "operation": "ignite_or_relight",
+          "respect_config": true,
+          "target": "resolved_block"
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "fire_bolt",
+      "spell_name": "Ember Ball",
+      "essence": "fire",
+      "form": "bolt",
+      "modifier": null,
+      "target": {
+        "type": "projectile_hit",
+        "range_blocks": 18,
+        "radius_blocks": 0.5,
+        "requires_line_of_sight": true
+      },
+      "cooldown": {
+        "group": "fire_combat",
+        "ticks": 80
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 12
+      },
+      "actions": [
+        {
+          "type": "spawn_projectile",
+          "projectile": "small_fireball_like",
+          "ignite_entities": true,
+          "ignite_blocks": false,
+          "explosion_power": 0
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "fire_aura",
+      "spell_name": "Heatwave",
+      "essence": "fire",
+      "form": "aura",
+      "modifier": null,
+      "target": {
+        "type": "aura",
+        "range_blocks": 0,
+        "radius_blocks": 4.0
+      },
+      "cooldown": {
+        "group": "fire_combat",
+        "ticks": 120
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 18
+      },
+      "actions": [
+        {
+          "type": "area_damage",
+          "damage": 2.0,
+          "fire_ticks": 60,
+          "entity_filter": "hostile"
+        },
+        {
+          "type": "block_interaction",
+          "operation": "melt_snow_ice",
+          "radius_blocks": 4
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "fire_sigil",
+      "spell_name": "Incendiary Mine",
+      "essence": "fire",
+      "form": "sigil",
+      "modifier": null,
+      "target": {
+        "type": "sigil",
+        "range_blocks": 6,
+        "radius_blocks": 2.0,
+        "requires_target_block": true
+      },
+      "cooldown": {
+        "group": "fire_combat",
+        "ticks": 160
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 24
+      },
+      "actions": [
+        {
+          "type": "place_temporary_sigil",
+          "trigger": "entity_step",
+          "max_triggers": 1,
+          "lifetime_ticks": 400,
+          "trigger_actions": [
+            {
+              "type": "area_damage",
+              "damage": 3.0,
+              "fire_ticks": 80,
+              "radius_blocks": 2
+            }
+          ]
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "frost_self",
+      "spell_name": "Froststep Mantle",
+      "essence": "frost",
+      "form": "self",
+      "modifier": null,
+      "target": {
+        "type": "self",
+        "range_blocks": 0,
+        "radius_blocks": 0
+      },
+      "cooldown": {
+        "group": "frost_control",
+        "ticks": 80
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 10
+      },
+      "actions": [
+        {
+          "type": "extinguish",
+          "target": "caster"
+        },
+        {
+          "type": "powder_snow_safe_walk",
+          "duration_ticks": 100
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "frost_touch",
+      "spell_name": "Chill Seal",
+      "essence": "frost",
+      "form": "touch",
+      "modifier": null,
+      "target": {
+        "type": "touch",
+        "range_blocks": 5,
+        "radius_blocks": 0.0,
+        "requires_line_of_sight": true
+      },
+      "cooldown": {
+        "group": "frost_control",
+        "ticks": 60
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 8
+      },
+      "actions": [
+        {
+          "type": "apply_status_effect",
+          "effect": "minecraft:slowness",
+          "duration_ticks": 80,
+          "amplifier": 1,
+          "target": "resolved_entity"
+        },
+        {
+          "type": "freeze_ticks",
+          "ticks": 80,
+          "target": "resolved_entity"
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "frost_bolt",
+      "spell_name": "Ice Shard",
+      "essence": "frost",
+      "form": "bolt",
+      "modifier": null,
+      "target": {
+        "type": "projectile_hit",
+        "range_blocks": 18,
+        "radius_blocks": 0.5,
+        "requires_line_of_sight": true
+      },
+      "cooldown": {
+        "group": "frost_control",
+        "ticks": 80
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 12
+      },
+      "actions": [
+        {
+          "type": "spawn_projectile",
+          "projectile": "ice_shard",
+          "damage": 3.0
+        },
+        {
+          "type": "apply_status_effect",
+          "effect": "minecraft:slowness",
+          "duration_ticks": 60,
+          "amplifier": 0,
+          "target": "hit_entity"
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "frost_aura",
+      "spell_name": "Cold Snap",
+      "essence": "frost",
+      "form": "aura",
+      "modifier": null,
+      "target": {
+        "type": "aura",
+        "range_blocks": 0,
+        "radius_blocks": 4.0
+      },
+      "cooldown": {
+        "group": "frost_control",
+        "ticks": 120
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 18
+      },
+      "actions": [
+        {
+          "type": "apply_status_effect",
+          "effect": "minecraft:slowness",
+          "duration_ticks": 80,
+          "amplifier": 0,
+          "target": "nearby_entities"
+        },
+        {
+          "type": "extinguish",
+          "target": "nearby"
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "frost_sigil",
+      "spell_name": "Freezing Trap",
+      "essence": "frost",
+      "form": "sigil",
+      "modifier": null,
+      "target": {
+        "type": "sigil",
+        "range_blocks": 6,
+        "radius_blocks": 2.0,
+        "requires_target_block": true
+      },
+      "cooldown": {
+        "group": "frost_control",
+        "ticks": 160
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 24
+      },
+      "actions": [
+        {
+          "type": "place_temporary_sigil",
+          "trigger": "entity_step",
+          "max_triggers": 1,
+          "lifetime_ticks": 400,
+          "trigger_actions": [
+            {
+              "type": "apply_status_effect",
+              "effect": "minecraft:slowness",
+              "duration_ticks": 100,
+              "amplifier": 2
+            }
+          ]
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "growth_self",
+      "spell_name": "Briarwake",
+      "essence": "growth",
+      "form": "self",
+      "modifier": null,
+      "target": {
+        "type": "self",
+        "range_blocks": 0,
+        "radius_blocks": 0
+      },
+      "cooldown": {
+        "group": "growth_control",
+        "ticks": 80
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 10
+      },
+      "actions": [
+        {
+          "type": "place_temporary_trail",
+          "trail": "briarwake",
+          "slow_hostiles": true,
+          "lifetime_ticks": 100
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "growth_touch",
+      "spell_name": "Flourish",
+      "essence": "growth",
+      "form": "touch",
+      "modifier": null,
+      "target": {
+        "type": "touch",
+        "range_blocks": 5,
+        "radius_blocks": 0.0,
+        "requires_line_of_sight": true
+      },
+      "cooldown": {
+        "group": "growth_control",
+        "ticks": 60
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 8
+      },
+      "actions": [
+        {
+          "type": "try_growth",
+          "mode": "single_target_limited",
+          "weaker_than_bonemeal": true
+        },
+        {
+          "type": "apply_status_effect",
+          "effect": "minecraft:slowness",
+          "duration_ticks": 60,
+          "amplifier": 1,
+          "target": "resolved_entity"
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "growth_bolt",
+      "spell_name": "Spore Shot",
+      "essence": "growth",
+      "form": "bolt",
+      "modifier": null,
+      "target": {
+        "type": "projectile_hit",
+        "range_blocks": 18,
+        "radius_blocks": 0.5,
+        "requires_line_of_sight": true
+      },
+      "cooldown": {
+        "group": "growth_control",
+        "ticks": 80
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 12
+      },
+      "actions": [
+        {
+          "type": "spawn_projectile",
+          "projectile": "spore_seed",
+          "damage": 1.0,
+          "fire_rate_limit": true
+        },
+        {
+          "type": "apply_status_effect",
+          "effect": "minecraft:poison",
+          "duration_ticks": 40,
+          "amplifier": 0,
+          "target": "hit_entity"
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "growth_aura",
+      "spell_name": "Briar Bloom",
+      "essence": "growth",
+      "form": "aura",
+      "modifier": null,
+      "target": {
+        "type": "aura",
+        "range_blocks": 0,
+        "radius_blocks": 4.0
+      },
+      "cooldown": {
+        "group": "growth_control",
+        "ticks": 120
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 18
+      },
+      "actions": [
+        {
+          "type": "area_damage",
+          "damage": 1.0,
+          "ignore_armor": true,
+          "entity_filter": "hostile"
+        },
+        {
+          "type": "apply_status_effect",
+          "effect": "minecraft:slowness",
+          "duration_ticks": 60,
+          "amplifier": 0,
+          "target": "nearby_hostiles"
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "growth_sigil",
+      "spell_name": "Sproutsnare",
+      "essence": "growth",
+      "form": "sigil",
+      "modifier": null,
+      "target": {
+        "type": "sigil",
+        "range_blocks": 6,
+        "radius_blocks": 2.0,
+        "requires_target_block": true
+      },
+      "cooldown": {
+        "group": "growth_control",
+        "ticks": 160
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 24
+      },
+      "actions": [
+        {
+          "type": "place_temporary_sigil",
+          "trigger": "entity_step",
+          "max_triggers": 1,
+          "lifetime_ticks": 400,
+          "trigger_actions": [
+            {
+              "type": "apply_status_effect",
+              "effect": "minecraft:slowness",
+              "duration_ticks": 100,
+              "amplifier": 2
+            },
+            {
+              "type": "damage_armor",
+              "amount": 1,
+              "direct_health_damage": false
+            }
+          ]
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "light_self",
+      "spell_name": "Lantern Soul",
+      "essence": "light",
+      "form": "self",
+      "modifier": null,
+      "target": {
+        "type": "self",
+        "range_blocks": 0,
+        "radius_blocks": 0
+      },
+      "cooldown": {
+        "group": "light_reveal",
+        "ticks": 80
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 10
+      },
+      "actions": [
+        {
+          "type": "reveal_entities",
+          "radius_blocks": 8,
+          "duration_ticks": 80,
+          "entity_filter": "hostile"
+        },
+        {
+          "type": "weaken_darkness",
+          "duration_ticks": 80
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "light_touch",
+      "spell_name": "Glimmer Mark",
+      "essence": "light",
+      "form": "touch",
+      "modifier": null,
+      "target": {
+        "type": "touch",
+        "range_blocks": 5,
+        "radius_blocks": 0.0,
+        "requires_line_of_sight": true
+      },
+      "cooldown": {
+        "group": "light_reveal",
+        "ticks": 60
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 8
+      },
+      "actions": [
+        {
+          "type": "apply_status_effect",
+          "effect": "minecraft:glowing",
+          "duration_ticks": 100,
+          "amplifier": 0,
+          "target": "resolved"
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "light_bolt",
+      "spell_name": "Luminous Ray",
+      "essence": "light",
+      "form": "bolt",
+      "modifier": null,
+      "target": {
+        "type": "projectile_hit",
+        "range_blocks": 18,
+        "radius_blocks": 0.5,
+        "requires_line_of_sight": true
+      },
+      "cooldown": {
+        "group": "light_reveal",
+        "ticks": 80
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 12
+      },
+      "actions": [
+        {
+          "type": "raycast_mark",
+          "effect": "minecraft:glowing",
+          "duration_ticks": 100
+        },
+        {
+          "type": "weaken_darkness",
+          "target": "hit_entity"
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "light_aura",
+      "spell_name": "Radiant Pulse",
+      "essence": "light",
+      "form": "aura",
+      "modifier": null,
+      "target": {
+        "type": "aura",
+        "range_blocks": 0,
+        "radius_blocks": 4.0
+      },
+      "cooldown": {
+        "group": "light_reveal",
+        "ticks": 120
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 18
+      },
+      "actions": [
+        {
+          "type": "reveal_entities",
+          "radius_blocks": 6,
+          "duration_ticks": 80
+        },
+        {
+          "type": "weaken_darkness",
+          "duration_ticks": 80
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "light_sigil",
+      "spell_name": "Lantern Rune",
+      "essence": "light",
+      "form": "sigil",
+      "modifier": null,
+      "target": {
+        "type": "sigil",
+        "range_blocks": 6,
+        "radius_blocks": 2.0,
+        "requires_target_block": true
+      },
+      "cooldown": {
+        "group": "light_reveal",
+        "ticks": 160
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 24
+      },
+      "actions": [
+        {
+          "type": "temporary_light",
+          "lifetime_ticks": 600,
+          "light_level": 12,
+          "radius_blocks": 3
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "ender_self",
+      "spell_name": "Blink Step",
+      "essence": "ender",
+      "form": "self",
+      "modifier": null,
+      "target": {
+        "type": "self",
+        "range_blocks": 0,
+        "radius_blocks": 0
+      },
+      "cooldown": {
+        "group": "ender_mobility",
+        "ticks": 80
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 10
+      },
+      "actions": [
+        {
+          "type": "safe_teleport",
+          "mode": "ender_pearl_like",
+          "can_cross_walls": false,
+          "requires_target_block": true,
+          "requires_safe_destination": true
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": false,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "ender_touch",
+      "spell_name": "Zero Gravity",
+      "essence": "ender",
+      "form": "touch",
+      "modifier": null,
+      "target": {
+        "type": "touch",
+        "range_blocks": 5,
+        "radius_blocks": 0.0,
+        "requires_line_of_sight": true
+      },
+      "cooldown": {
+        "group": "ender_control",
+        "ticks": 60
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 8
+      },
+      "actions": [
+        {
+          "type": "apply_status_effect",
+          "effect": "minecraft:levitation",
+          "duration_ticks": 30,
+          "amplifier": 0
+        },
+        {
+          "type": "hold_entity_motion",
+          "duration_ticks": 50,
+          "respect_knockback_resistance": true
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": false,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "ender_bolt",
+      "spell_name": "Rift Repulsion",
+      "essence": "ender",
+      "form": "bolt",
+      "modifier": null,
+      "target": {
+        "type": "projectile_hit",
+        "range_blocks": 18,
+        "radius_blocks": 0.5,
+        "requires_line_of_sight": true
+      },
+      "cooldown": {
+        "group": "ender_control",
+        "ticks": 80
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 12
+      },
+      "actions": [
+        {
+          "type": "knockback",
+          "strength": 1.6,
+          "respect_knockback_resistance": true
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": false,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "ender_aura",
+      "spell_name": "Rift Pulse",
+      "essence": "ender",
+      "form": "aura",
+      "modifier": null,
+      "target": {
+        "type": "aura",
+        "range_blocks": 0,
+        "radius_blocks": 4.0
+      },
+      "cooldown": {
+        "group": "ender_control",
+        "ticks": 120
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 18
+      },
+      "actions": [
+        {
+          "type": "pull_or_push",
+          "mode": "upward",
+          "height_blocks": 2,
+          "respect_knockback_resistance": true,
+          "radius_blocks": 4
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": false,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "ender_sigil",
+      "spell_name": "Rift Tripwire",
+      "essence": "ender",
+      "form": "sigil",
+      "modifier": null,
+      "target": {
+        "type": "sigil",
+        "range_blocks": 6,
+        "radius_blocks": 2.0,
+        "requires_target_block": true
+      },
+      "cooldown": {
+        "group": "ender_control",
+        "ticks": 160
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 24
+      },
+      "actions": [
+        {
+          "type": "place_temporary_sigil",
+          "shape": "line",
+          "trigger": "entity_cross",
+          "max_triggers": 1,
+          "lifetime_ticks": 400,
+          "trigger_actions": [
+            {
+              "type": "pull_or_push",
+              "mode": "back_to_entry_side",
+              "strength": 0.8
+            }
+          ]
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": false,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "echo_self",
+      "spell_name": "Resonant Sense",
+      "essence": "echo",
+      "form": "self",
+      "modifier": null,
+      "target": {
+        "type": "self",
+        "range_blocks": 0,
+        "radius_blocks": 0
+      },
+      "cooldown": {
+        "group": "echo_reveal",
+        "ticks": 80
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 10
+      },
+      "actions": [
+        {
+          "type": "reveal_entities",
+          "radius_blocks": 8,
+          "duration_ticks": 60,
+          "entity_filter": "moving_or_living",
+          "through_walls": true
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "echo_touch",
+      "spell_name": "Listening Touch",
+      "essence": "echo",
+      "form": "touch",
+      "modifier": null,
+      "target": {
+        "type": "touch",
+        "range_blocks": 5,
+        "radius_blocks": 0.0,
+        "requires_line_of_sight": true
+      },
+      "cooldown": {
+        "group": "echo_reveal",
+        "ticks": 60
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 8
+      },
+      "actions": [
+        {
+          "type": "reveal_entities",
+          "radius_blocks": 5,
+          "duration_ticks": 60,
+          "origin": "touched_block",
+          "through_walls": true
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "echo_bolt",
+      "spell_name": "Echo Waves",
+      "essence": "echo",
+      "form": "bolt",
+      "modifier": null,
+      "target": {
+        "type": "projectile_hit",
+        "range_blocks": 18,
+        "radius_blocks": 0.5,
+        "requires_line_of_sight": true
+      },
+      "cooldown": {
+        "group": "echo_combat",
+        "ticks": 80
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 12
+      },
+      "actions": [
+        {
+          "type": "raycast_damage",
+          "damage": 3.0,
+          "damage_type": "arcane_pages:echo",
+          "ignore_armor": false
+        },
+        {
+          "type": "spawn_particles",
+          "particle": "minecraft:sonic_boom"
+        },
+        {
+          "type": "play_sound",
+          "sound": "minecraft:entity.warden.sonic_boom"
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "echo_aura",
+      "spell_name": "Sonar Pulse",
+      "essence": "echo",
+      "form": "aura",
+      "modifier": null,
+      "target": {
+        "type": "aura",
+        "range_blocks": 0,
+        "radius_blocks": 4.0
+      },
+      "cooldown": {
+        "group": "echo_reveal",
+        "ticks": 120
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 18
+      },
+      "actions": [
+        {
+          "type": "reveal_entities",
+          "radius_blocks": 7,
+          "duration_ticks": 60,
+          "through_walls": true
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "echo_sigil",
+      "spell_name": "Listening Ward",
+      "essence": "echo",
+      "form": "sigil",
+      "modifier": null,
+      "target": {
+        "type": "sigil",
+        "range_blocks": 6,
+        "radius_blocks": 2.0,
+        "requires_target_block": true
+      },
+      "cooldown": {
+        "group": "echo_reveal",
+        "ticks": 160
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 24
+      },
+      "actions": [
+        {
+          "type": "place_temporary_sigil",
+          "trigger": "entity_nearby",
+          "max_triggers": 8,
+          "lifetime_ticks": 600,
+          "trigger_actions": [
+            {
+              "type": "emit_game_event",
+              "event": "minecraft:sculk_sensor_tendrils_clicking"
+            },
+            {
+              "type": "reveal_entities",
+              "radius_blocks": 5,
+              "duration_ticks": 40
+            }
+          ]
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "cleanse_self",
+      "spell_name": "Purge",
+      "essence": "cleanse",
+      "form": "self",
+      "modifier": null,
+      "target": {
+        "type": "self",
+        "range_blocks": 0,
+        "radius_blocks": 0
+      },
+      "cooldown": {
+        "group": "cleanse_support",
+        "ticks": 80
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 10
+      },
+      "actions": [
+        {
+          "type": "remove_status_effect",
+          "filter": "negative",
+          "count": 1,
+          "target": "caster"
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "cleanse_touch",
+      "spell_name": "Purify",
+      "essence": "cleanse",
+      "form": "touch",
+      "modifier": null,
+      "target": {
+        "type": "touch",
+        "range_blocks": 5,
+        "radius_blocks": 0.0,
+        "requires_line_of_sight": true
+      },
+      "cooldown": {
+        "group": "cleanse_support",
+        "ticks": 60
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 8
+      },
+      "actions": [
+        {
+          "type": "remove_status_effect",
+          "filter": "negative",
+          "count": 1,
+          "target": "resolved_entity"
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "cleanse_bolt",
+      "spell_name": "Silver Jet",
+      "essence": "cleanse",
+      "form": "bolt",
+      "modifier": null,
+      "target": {
+        "type": "projectile_hit",
+        "range_blocks": 18,
+        "radius_blocks": 0.5,
+        "requires_line_of_sight": true
+      },
+      "cooldown": {
+        "group": "cleanse_support",
+        "ticks": 80
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 12
+      },
+      "actions": [
+        {
+          "type": "spawn_projectile",
+          "projectile": "silver_jet",
+          "damage": 0
+        },
+        {
+          "type": "remove_status_effect",
+          "filter": "negative_or_configured",
+          "count": 1,
+          "target": "hit_entity"
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "cleanse_aura",
+      "spell_name": "Cleansing Breath",
+      "essence": "cleanse",
+      "form": "aura",
+      "modifier": null,
+      "target": {
+        "type": "aura",
+        "range_blocks": 0,
+        "radius_blocks": 4.0
+      },
+      "cooldown": {
+        "group": "cleanse_support",
+        "ticks": 120
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 18
+      },
+      "actions": [
+        {
+          "type": "extinguish",
+          "target": "nearby"
+        },
+        {
+          "type": "remove_status_effect",
+          "filter": "minor_negative",
+          "count": 1,
+          "target": "nearby_allies"
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    },
+    {
+      "id": "cleanse_sigil",
+      "spell_name": "Purifying Seal",
+      "essence": "cleanse",
+      "form": "sigil",
+      "modifier": null,
+      "target": {
+        "type": "sigil",
+        "range_blocks": 6,
+        "radius_blocks": 2.0,
+        "requires_target_block": true
+      },
+      "cooldown": {
+        "group": "cleanse_support",
+        "ticks": 160
+      },
+      "charge": {
+        "max_charge": 100,
+        "durability_cost": 24
+      },
+      "actions": [
+        {
+          "type": "place_temporary_sigil",
+          "trigger": "ally_step",
+          "max_triggers": 3,
+          "lifetime_ticks": 600,
+          "trigger_actions": [
+            {
+              "type": "remove_status_effect",
+              "filter": "negative",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "visuals": [],
+      "sounds": [],
+      "constraints": {
+        "server_side_only": true,
+        "affect_players": true,
+        "affect_bosses": true,
+        "respect_mob_griefing": true
+      }
+    }
+  ]
+}

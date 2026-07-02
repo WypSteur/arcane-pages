@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "arcane_pages:arcane_paper",
+    "minecraft:clay_ball"
+  ],
+  "result": {
+    "count": 1,
+    "id": "arcane_pages:sigil_form_page"
+  }
+}

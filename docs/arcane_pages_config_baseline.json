@@ -1,0 +1,14 @@
+{
+  "fire_spells_can_ignite_blocks": false,
+  "fire_spells_respect_mob_griefing": true,
+  "spells_affect_players": true,
+  "armor_damage_affects_players": true,
+  "ender_spells_affect_bosses": false,
+  "echo_reveal_players": true,
+  "spell_sigil_max_per_player": 8,
+  "spell_trail_max_segments_per_player": 32,
+  "blink_requires_target_block": true,
+  "blink_requires_line_of_sight": true,
+  "echo_reveal_through_walls": true,
+  "echo_reveal_duration_ticks": 60
+}
